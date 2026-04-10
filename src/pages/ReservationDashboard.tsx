@@ -1,8 +1,8 @@
-import React, { useEffect, useState } from 'react';
+import { useEffect, useState } from 'react';
 import { useParams } from 'react-router-dom';
 import { getReservation, addService, checkIn, checkOut } from '../api/hotelClient';
 
-const ReservationDashboard: React.FC = () => {
+const ReservationDashboard = () => {
   const { id } = useParams<{ id: string }>();
   const [reservation, setReservation] = useState<any>(null);
   const [digitalKey, setDigitalKey] = useState<string | null>(null);

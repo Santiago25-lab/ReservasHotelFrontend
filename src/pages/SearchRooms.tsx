@@ -1,9 +1,10 @@
-import React, { useState } from 'react';
+import { useState } from 'react';
+import type { FormEvent } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { getAvailability, createReservation } from '../api/hotelClient';
 import type { Room } from '../api/hotelClient';
 
-const SearchRooms: React.FC = () => {
+const SearchRooms = () => {
   const navigate = useNavigate();
   const [startDate, setStartDate] = useState('');
   const [endDate, setEndDate] = useState('');
@@ -17,7 +18,7 @@ const SearchRooms: React.FC = () => {
   const [loading, setLoading] = useState(false);
   const [bookingLoading, setBookingLoading] = useState(false);
 
-  const handleSearch = async (e: React.FormEvent) => {
+  const handleSearch = async (e: FormEvent) => {
     e.preventDefault();
     if (!startDate || !endDate) return;
     
@@ -32,7 +33,7 @@ const SearchRooms: React.FC = () => {
     }
   };
 
-  const handleBook = async (e: React.FormEvent) => {
+  const handleBook = async (e: FormEvent) => {
     e.preventDefault();
     if (!guestName || !guestEmail || !selectedRoomType) return;
     
